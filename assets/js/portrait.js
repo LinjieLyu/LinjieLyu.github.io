@@ -58,6 +58,17 @@
     ctx.fill()
   }
 
+  // Feather the fill light across the shaded cheek in profile1 coordinates.
+  // Anchor the blacks and ease the brightest highlights on the sunlit side.
+  function portraitTone(x, y, luma) {
+    const distance = ((x - 390) / 340) ** 2 + ((y - 548) / 294) ** 2
+    if (distance >= 1) return luma
+    const face = smooth((1 - distance) / .58)
+    const fill = .8 * smooth((x - 193) / 156) * smooth(luma / .22)
+    const highlights = .064 * smooth((luma - .58) / .38)
+    return luma + face * (fill * luma * (1 - luma) - highlights)
+  }
+
   function sample() {
     const w = image.naturalWidth
     const h = image.naturalHeight
@@ -75,14 +86,15 @@
         const i = (y * w + x) * 4
         if (!rgba[i + 3]) continue
         const value = .299 * rgba[i] + .587 * rgba[i + 1] + .114 * rgba[i + 2]
-        const tone = clamp((value - 7) / 238)
+        const luma = clamp((value - 7) / 238)
         if (x % 5 === 0 && y % 5 === 0) {
           samples.push({
             x: offsetX + x + random() * 2,
             y: offsetY + y + random() * 2,
-            tone, opacity: smooth((h - y) / 222)
+            tone: luma, opacity: smooth((h - y) / 222)
           })
         }
+        const tone = portraitTone(x, y, luma)
         const edge = smooth((x - profile + 16 * Math.sin(y / 18 + x / 45)) / 252)
         if (!firstX) firstX = x
         if (!firstY[x]) firstY[x] = y
