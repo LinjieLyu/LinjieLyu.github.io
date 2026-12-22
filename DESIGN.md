@@ -147,7 +147,7 @@ Use pill ends on actions and the portrait switch. Round the work panels and sear
 
 - **Navigation.** A 5px dot marks the current page. Escape closes the compact menu and returns focus to its button.
 - **Actions.** Fill Explore work, outline View CV and invert Get in touch. Hover darkens the primary fill or brings in blue. Keyboard focus uses a 3px blue outline with a 4px offset. Copy feedback appears beside the email address for three seconds.
-- **Portrait.** `assets/js/portrait.js` samples the head and shoulders in `images/profile3.jpg`. The browser uses `images/profile3.webp` when supported. Keep both files at the same dimensions so the outline aligns. Each view has an `aria-pressed` button. Reduced motion switches views immediately and disables pointer ripples.
+- **Portrait.** `assets/js/portrait.js` samples `images/profile1.jpg`. Each view has an `aria-pressed` button. Reduced motion switches views immediately and disables pointer ripples.
 - **Work.** Align the links along the bottom. The globe in `images/globe.svg` uses land contours from [Natural Earth](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/). `assets/js/figures.js` draws the trefoil.
 - **Papers.** Homepage rows link to PDFs. Archive entries pair `images/publications/` figures with credits, resource links and native abstract disclosures. The search border turns blue on focus. A live status reports matches or suggests another query.
 - **Sharing.** `images/share.jpg` is a 1200 × 630 browser capture of the custom design using the repository portrait. The likeness comes directly from the photograph.

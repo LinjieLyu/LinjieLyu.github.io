@@ -15,24 +15,24 @@
 
   const width = canvas.width = 1690
   const height = canvas.height = 1410
-  const offsetX = 125
+  const offsetX = 298
   const offsetY = 36
   const clamp = n => Math.min(1, Math.max(0, n))
   const smooth = x => clamp(x) ** 2 * (3 - 2 * clamp(x))
 
-  // Trace the subject in profile3's 4000 × 2857 source coordinates.
+  // Traced in the native 972 x 1279 coordinate space of profile1.jpg.
   const silhouette = new Path2D(`
-    M 1670 2040 Q 1705 1803 1860 1705
-    C 1956 1663 2024 1615 2185 1559 L 2278 1464 Q 2285 1456 2299 1453
-    Q 2305 1396 2301 1366 C 2299 1346 2273 1335 2266 1247
-    Q 2237 1257 2231 1221 Q 2213 1206 2204 1161
-    Q 2187 1135 2192 1099 L 2186 1076 Q 2157 976 2190 894
-    Q 2202 836 2271 779 Q 2320 719 2412 706
-    C 2470 705 2493 677 2565 693 Q 2679 718 2734 804
-    Q 2824 877 2798 1003 L 2784 1100 Q 2782 1155 2755 1188
-    Q 2745 1236 2710 1260 Q 2697 1334 2635 1395
-    L 2635 1480 Q 2676 1515 2720 1590
-    C 2776 1600 2999 1681 3068 1725 Q 3192 1834 3224 2040 Z`)
+    M 107 1279 Q 120 1206 139 1131 L 143 1093
+    Q 124 975 171 874 L 193 836 Q 203 827 220 838 L 314 848
+    Q 315 814 305 790 Q 259 781 244 743
+    C 234 723 205 697 193 669 Q 173 626 169 548
+    C 168 526 179 504 179 474 L 177 440 Q 161 388 174 310
+    C 182 249 214 188 270 150 Q 314 112 364 99
+    C 400 70 482 64 531 82 Q 575 84 601 111 Q 662 116 702 169
+    Q 789 247 798 362 Q 810 466 768 546 L 733 609
+    L 707 648 L 672 735 Q 781 749 830 828
+    L 860 870 Q 932 878 909 936 Q 975 1037 971 1191
+    L 936 1279 Z`)
 
   function layer(w = width, h = height) {
     const el = document.createElement('canvas')
@@ -59,21 +59,17 @@
   }
 
   function sample() {
-    // Sample only the head and shoulders, keeping the canvas size bounded.
-    const w = 1440
-    const h = 1287
+    const w = image.naturalWidth
+    const h = image.naturalHeight
     const source = layer(w, h)
-    source.scale(.9, .9)
-    source.translate(-1680, -608)
     source.clip(silhouette)
     source.drawImage(image, 0, 0)
     const pixels = source.getImageData(0, 0, w, h)
     const rgba = pixels.data
     const firstY = new Uint16Array(w)
     for (let y = 0; y < h; y++) {
-      const tail = smooth((y - 978) / 292)
-      const shoulders = smooth((y - 730) / 205)
-      const profile = 852 + 46 * Math.sin((y - 160) / 112) + 88 * shoulders - 126 * tail
+      const tail = smooth((y - 850) / 414)
+      const profile = 615 + 64 * Math.sin(y / 138) - 170 * tail
       let firstX = 0
       for (let x = 0; x < w; x++) {
         const i = (y * w + x) * 4
@@ -87,25 +83,25 @@
             tone, opacity: smooth((h - y) / 222)
           })
         }
-        const edge = smooth((x - profile + 14 * Math.sin(y / 18 + x / 45)) / (166 + 134 * shoulders))
+        const edge = smooth((x - profile + 16 * Math.sin(y / 18 + x / 45)) / 252)
         if (!firstX) firstX = x
         if (!firstY[x]) firstY[x] = y
         const hair = y < 345 ? .58 * smooth(1 - Math.min(y - firstY[x], x - firstX) / 26) : 0
-        const dust = Math.max(tail, edge, hair, shoulders * smooth((425 - x) / 308))
+        const dust = Math.max(tail, edge, hair, y > 760 ? smooth((302 - x) / 185) : 0)
         const grain = (random() - .5) * 13
         rgba[i] = 10 + tone * 238 + grain
         rgba[i + 1] = 15 + tone * 233 + grain + edge * 13
         rgba[i + 2] = 23 + tone * 228 + grain + edge * 69
         rgba[i + 3] *= (1 - smooth((dust - .02) / .95))
 
-        if (dust < .02 || random() > (.31 - .17 * shoulders) * dust * (1 - tail)) continue
+        if (dust < .02 || random() > .32 * dust * (1 - tail)) continue
         // Dispersion follows the right edge of the head and both shoulders.
-        const direction = x < w / 2 ? -1 : 1
+        const direction = x < 405 ? -1 : 1
         const spread = hair > .1 ? 26 : 18 + dust * (70 + 480 * random() ** 4)
         const dx = (random() - .18) * direction * spread
         const px = x + offsetX + dx
         const py = y + offsetY + (random() - .65) * spread * 1.03
-        const fade = smooth(Math.min(px, width - px) / 180) * smooth(py / 130) * smooth((h - py) / 260)
+        const fade = smooth((width - px) / 160) * smooth(py / 130) * smooth((h - py) / 260)
         const radius = hair > .1 ? .55 + random() : .52 + 2.1 * random() ** 2 + 2.55 * random() ** 14
         const opacity = (.36 + .64 * random()) * fade
         const color = random() < (hair > .1 ? .9 : .44) && Math.abs(dx) < 74 ? inks[4] : inks[Math.floor(random() * 4)]
