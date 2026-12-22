@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T07:58:12Z",
+  "title": "Design System: Linjie Lyu",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Daylight",
+        "canonical": "#fafbfd",
+        "tonalRamp": ["#0a0b0d", "#222428", "#3e434a", "#5b616b", "#7e838d", "#a1a5ac", "#c8cbcf", "#eeeef0"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#11151e",
+        "tonalRamp": ["#090b0f", "#20242d", "#3b4351", "#566175", "#798497", "#9da5b4", "#c6cbd3", "#edeef1"]
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#485366",
+        "tonalRamp": ["#090b10", "#1f242e", "#394354", "#536179", "#77849a", "#9ba5b6", "#c5cbd4", "#edeef1"]
+      },
+      "quiet": {
+        "role": "neutral",
+        "displayName": "Muted slate",
+        "canonical": "#596579",
+        "tonalRamp": ["#080b10", "#1e242d", "#394353", "#536177", "#778499", "#9ba5b5", "#c5cbd4", "#edeef1"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#dce1eb",
+        "tonalRamp": ["#090b0f", "#20242b", "#3b434f", "#576172", "#7a8493", "#9ea5b1", "#c7cbd1", "#edeef0"]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "canonical": "#2158ee",
+        "tonalRamp": ["#020823", "#081e55", "#113699", "#1c4fd8", "#467af3", "#77a2fc", "#b2cbfb", "#e7effe"]
+      },
+      "button": {
+        "role": "primary",
+        "displayName": "Action blue",
+        "canonical": "#2056ed",
+        "tonalRamp": ["#020824", "#081e56", "#10359a", "#1a4eda", "#457af5", "#76a2fe", "#b2cbfc", "#e7effe"]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Ice",
+        "canonical": "#edf2fb",
+        "tonalRamp": ["#080b10", "#1e242f", "#384356", "#53617b", "#76849c", "#9ba5b8", "#c5cbd5", "#edeef2"]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#0b0b0b", "#242424", "#424242", "#606060", "#838383", "#a4a4a4", "#cacaca", "#eeeeee"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Desktop name"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Selected papers and education entries"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Body copy and archive abstracts"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Primary and outlined actions"
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "controls",
+        "value": "0.2s",
+        "purpose": "Transition text, border and background colors unless reduced motion is active."
+      },
+      {
+        "name": "portrait",
+        "value": "0.16",
+        "purpose": "Blend this fraction of the remaining difference per frame. Reduced motion switches immediately."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-grid",
+        "value": "1100px"
+      },
+      {
+        "name": "menu",
+        "value": "850px"
+      },
+      {
+        "name": "stack",
+        "value": "720px"
+      },
+      {
+        "name": "compact-panels",
+        "value": "510px"
+      },
+      {
+        "name": "narrow",
+        "value": "385px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "A dot identifies the current page.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#top\" aria-current=\"page\">Home</a><a href=\"#work\">Work</a><a href=\"#publications\">Publications</a><a href=\"#education\">Education</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:0 clamp(1.5rem,3vw,3rem)}.ds-nav a{position:relative;color:var(--body,#485366);font:620 .9375rem/1.65 Manrope,sans-serif;padding:12px 0;text-decoration:none}.ds-nav a:is(:hover,:active){color:var(--blue,#2158ee)}.ds-nav a[aria-current]{color:var(--ink,#11151e)}.ds-nav a[aria-current]::after{content:\"\";position:absolute;bottom:2px;left:50%;margin-left:-2.5px;border-radius:50%;width:5px;height:5px;background:var(--blue,#2158ee)}.ds-nav a:focus-visible{outline:3px solid var(--blue,#2158ee);outline-offset:4px}@media(prefers-reduced-motion:no-preference){.ds-nav a{transition:color .2s,border-color .2s,background-color .2s}}"
+    },
+    {
+      "name": "Explore work",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action leads to both roles.",
+      "html": "<a class=\"ds-action\" href=\"#work\">Explore work <svg aria-hidden=\"true\" width=\"1.25em\" height=\"1.25em\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.8\" fill=\"none\" style=\"transform:rotate(90deg)\"><path d=\"M4 12h16m-7-7 7 7-7 7\"/></svg></a>",
+      "css": ".ds-action{display:inline-flex;align-items:center;justify-content:center;gap:.65em;text-decoration:none;box-sizing:border-box;cursor:pointer;font:680 .95rem/1.2 Manrope,sans-serif;background:var(--button,#2056ed);color:white;border:1px solid var(--button,#2056ed);border-radius:100px;padding:0 24px;min-height:50px;white-space:nowrap}.ds-action:is(:hover,:active){background:#123ebd;color:white;border-color:#123ebd}.ds-action:focus-visible{outline:3px solid var(--blue,#2158ee);outline-offset:4px}@media(prefers-reduced-motion:no-preference){.ds-action{transition:color .2s,border-color .2s,background-color .2s}}"
+    },
+    {
+      "name": "View CV",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "An outline keeps the PDF link secondary.",
+      "html": "<a class=\"ds-action\" href=\"LinjieLyu-CV.pdf\"><svg aria-hidden=\"true\" width=\"1.25em\" height=\"1.25em\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.8\" fill=\"none\" ><path d=\"M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9L13 2ZM13 2v7h7M8 13h8M8 17h6\"/></svg> View CV</a>",
+      "css": ".ds-action{display:inline-flex;align-items:center;justify-content:center;gap:.65em;text-decoration:none;box-sizing:border-box;cursor:pointer;font:680 .95rem/1.2 Manrope,sans-serif;background:transparent;color:var(--ink,#11151e);border:1px solid var(--line,#dce1eb);border-radius:100px;padding:0 24px;min-height:50px;white-space:nowrap}.ds-action:is(:hover,:active){background:transparent;color:var(--blue,#2158ee);border-color:var(--blue,#2158ee)}.ds-action:focus-visible{outline:3px solid var(--blue,#2158ee);outline-offset:4px}@media(prefers-reduced-motion:no-preference){.ds-action{transition:color .2s,border-color .2s,background-color .2s}}"
+    },
+    {
+      "name": "Get in touch",
+      "kind": "button",
+      "refersTo": "button-contact",
+      "description": "The masthead links to the contact section.",
+      "html": "<a class=\"ds-action\" href=\"#contact\">Get in touch <svg aria-hidden=\"true\" width=\"1.25em\" height=\"1.25em\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.8\" fill=\"none\" ><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a>",
+      "css": ".ds-action{display:inline-flex;align-items:center;justify-content:center;gap:.65em;text-decoration:none;box-sizing:border-box;cursor:pointer;font:680 .9rem/1.2 Manrope,sans-serif;background:var(--ink,#11151e);color:var(--bg,#fafbfd);border:1px solid var(--ink,#11151e);border-radius:100px;padding:0 20px;min-height:44px;white-space:nowrap}.ds-action:is(:hover,:active){background:var(--button,#2056ed);color:white;border-color:var(--button,#2056ed)}.ds-action:focus-visible{outline:3px solid var(--blue,#2158ee);outline-offset:4px}@media(prefers-reduced-motion:no-preference){.ds-action{transition:color .2s,border-color .2s,background-color .2s}}"
+    },
+    {
+      "name": "Copy address",
+      "kind": "button",
+      "refersTo": "button-copy",
+      "description": "Show the copy action alongside a visible email link.",
+      "html": "<button type=\"button\" class=\"ds-copy\" aria-label=\"Copy email address\"><svg aria-hidden=\"true\" width=\"1.25em\" height=\"1.25em\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.8\" fill=\"none\" ><rect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2.5\"/><path d=\"M15.5 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2\"/></svg></button>",
+      "css": ".ds-copy{display:inline-flex;align-items:center;justify-content:center;gap:.65em;text-decoration:none;box-sizing:border-box;cursor:pointer;border:1px solid var(--line,#dce1eb);color:var(--ink,#11151e);border-radius:100px;min-height:42px;width:42px;font-size:1rem;padding:0;background:transparent}.ds-copy:is(:hover,:active){color:var(--blue,#2158ee);border-color:var(--blue,#2158ee)}.ds-copy:focus-visible{outline:3px solid var(--blue,#2158ee);outline-offset:4px}@media(prefers-reduced-motion:no-preference){.ds-copy{transition:color .2s,border-color .2s,background-color .2s}}"
+    },
+    {
+      "name": "Portrait style",
+      "kind": "custom",
+      "refersTo": "portrait-modes",
+      "description": "The selected view uses ink and the page color.",
+      "html": "<div role=\"group\" aria-label=\"Portrait style\" class=\"ds-modes\"><button type=\"button\" aria-pressed=\"true\"><svg aria-hidden=\"true\" width=\"1.25em\" height=\"1.25em\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.8\" fill=\"none\" ><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"4\"/><circle cx=\"12\" cy=\"10\" r=\"3.5\"/><path d=\"M5.5 21a6.5 6.5 0 0 1 13 0\"/></svg>Portrait</button><button type=\"button\" aria-pressed=\"false\"><svg aria-hidden=\"true\" width=\"1.25em\" height=\"1.25em\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3.4\" fill=\"none\" ><path d=\"M4 4h.01M12 4h.01M20 4h.01M4 12h.01M12 12h.01M20 12h.01M4 20h.01M12 20h.01M20 20h.01\"/></svg>Point cloud</button></div>",
+      "css": ".ds-modes{display:inline-flex;background:var(--bg,#fafbfd);padding:4px;border-radius:100px;border:1px solid var(--line,#dce1eb)}.ds-modes button{display:flex;gap:8px;align-items:center;font:640 .805rem/1 Manrope,sans-serif;border:0;border-radius:inherit;padding:12px 15px;cursor:pointer;background:transparent;color:var(--body,#485366)}.ds-modes button:is(:hover,:active){color:var(--blue,#2158ee)}.ds-modes button[aria-pressed=\"true\"]{background:var(--ink,#11151e);color:var(--bg,#fafbfd)}.ds-modes button:focus-visible{outline:3px solid var(--blue,#2158ee);outline-offset:4px}@media(prefers-reduced-motion:no-preference){.ds-modes button{transition:color .2s,border-color .2s,background-color .2s}}"
+    },
+    {
+      "name": "Publication search",
+      "kind": "input",
+      "refersTo": "publication-search",
+      "description": "Search titles, authors, venues or years.",
+      "html": "<label class=\"ds-search\"><svg aria-hidden=\"true\" width=\"1.25em\" height=\"1.25em\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.8\" fill=\"none\" ><circle cx=\"10.5\" cy=\"10.5\" r=\"7.5\"/><path d=\"m16 16 5 5\"/></svg><input type=\"search\" placeholder=\"Title, author, venue or year\" aria-label=\"Search publications\"></label>",
+      "css": ".ds-search{display:flex;box-sizing:border-box;align-items:center;gap:14px;width:min(100%,580px);border-radius:10px;padding:0 18px;border:1px solid var(--line,#dce1eb);color:var(--body,#485366)}.ds-search input{font:500 1rem/1.65 Manrope,sans-serif;min-width:0;width:100%;height:50px;outline:none;padding:0;border:none;color:inherit;background:transparent}.ds-search input::placeholder{color:var(--quiet,#596579)}.ds-search:is(:hover,:active){cursor:text}.ds-search:focus-within,.ds-search:has(input:focus-visible){border-color:var(--blue,#2158ee)}"
+    },
+    {
+      "name": "Resource link",
+      "kind": "custom",
+      "refersTo": "resource-link",
+      "description": "Open the original publication or project.",
+      "html": "<a class=\"ds-resource\" href=\"https://vcai.mpi-inf.mpg.de/projects/SAD-GS/pdf/main.pdf\">PDF <svg aria-hidden=\"true\" width=\"1.25em\" height=\"1.25em\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.8\" fill=\"none\" style=\"width:1em\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a>",
+      "css": ".ds-resource{display:inline-flex;align-items:center;justify-content:center;gap:.65em;text-decoration:none;box-sizing:border-box;cursor:pointer;gap:4px;min-height:44px;font:680 .95rem/1.65 Manrope,sans-serif;color:var(--blue,#2158ee);text-underline-offset:.22em}.ds-resource:is(:hover,:active){text-decoration:underline}.ds-resource:focus-visible{outline:3px solid var(--blue,#2158ee);outline-offset:4px}@media(prefers-reduced-motion:no-preference){.ds-resource{transition:color .2s,border-color .2s,background-color .2s}}"
+    },
+    {
+      "name": "Research panel",
+      "kind": "card",
+      "refersTo": "work-panel",
+      "description": "One of the paired work panels. This preview uses a simplified projection of the canvas trefoil.",
+      "html": "<article class=\"ds-panel\"><svg class=\"ds-knot\" aria-hidden=\"true\" viewBox=\"0 0 900 900\"><g transform=\"rotate(-18.33 450 450)\" fill=\"none\" stroke-linejoin=\"round\"><polygon points=\"450,368 514,373 575,388 631,413 678,445 715,484 740,525 752,568 752,609 738,645 713,675 678,696 635,707 587,706 535,693 483,668 434,633 390,587 354,534 326,476 309,416 303,355 307,298 322,247 345,204 376,172 412,153 450,146 488,153 524,172 555,204 578,247 593,298 597,355 591,416 574,476 546,534 510,587 466,633 417,668 365,693 313,706 265,707 222,696 187,675 162,645 148,609 148,568 160,525 185,484 222,445 269,413 325,388 386,373\" stroke=\"#2158ee\" stroke-width=\"164\"/><polygon points=\"450,368 514,373 575,388 631,413 678,445 715,484 740,525 752,568 752,609 738,645 713,675 678,696 635,707 587,706 535,693 483,668 434,633 390,587 354,534 326,476 309,416 303,355 307,298 322,247 345,204 376,172 412,153 450,146 488,153 524,172 555,204 578,247 593,298 597,355 591,416 574,476 546,534 510,587 466,633 417,668 365,693 313,706 265,707 222,696 187,675 162,645 148,609 148,568 160,525 185,484 222,445 269,413 325,388 386,373\" stroke=\"#a2c7ff\" stroke-width=\"158\"/><polygon points=\"450,368 514,373 575,388 631,413 678,445 715,484 740,525 752,568 752,609 738,645 713,675 678,696 635,707 587,706 535,693 483,668 434,633 390,587 354,534 326,476 309,416 303,355 307,298 322,247 345,204 376,172 412,153 450,146 488,153 524,172 555,204 578,247 593,298 597,355 591,416 574,476 546,534 510,587 466,633 417,668 365,693 313,706 265,707 222,696 187,675 162,645 148,609 148,568 160,525 185,484 222,445 269,413 325,388 386,373\" stroke=\"#2158ee\" stroke-width=\"158\" stroke-dasharray=\"2 14\"/></g></svg><h2>Research</h2><p>I study how to reconstruct 3D scenes from photos and edit their lighting, materials, and geometry.</p><a href=\"#publications\">Selected publications <svg aria-hidden=\"true\" width=\"1.25em\" height=\"1.25em\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.8\" fill=\"none\" style=\"transform:rotate(90deg)\"><path d=\"M4 12h16m-7-7 7 7-7 7\"/></svg></a></article>",
+      "css": ".ds-panel{display:flex;position:relative;isolation:isolate;overflow:hidden;flex-direction:column;align-items:start;padding:clamp(26px,3vw,44px);border-radius:16px;background:var(--panel,#edf2fb);color:var(--ink,#11151e);font:500 .975rem/1.65 Manrope,sans-serif}.ds-knot{position:absolute;width:49%;right:-4%;top:50%;transform:translateY(-50%);z-index:-1}.ds-panel h2{font:710 clamp(1.9rem,2.5vw,2.35rem)/1.15 Manrope,sans-serif;letter-spacing:-.04em;margin:0}.ds-panel p{color:var(--body,#485366);max-width:58%;margin:.75em 0 15px}.ds-panel a{display:inline-flex;align-items:center;gap:.65em;color:var(--blue,#2158ee);font:680 .95rem/1.65 Manrope,sans-serif;text-decoration:none;text-underline-offset:.22em;min-height:44px;margin:auto 0 -10px}.ds-panel a:is(:hover,:active){text-decoration:underline}@media(max-width:510px){.ds-panel p{max-width:70%;font-size:.92rem}.ds-knot{right:-11%;top:55%}}.ds-panel a:focus-visible{outline:3px solid var(--blue,#2158ee);outline-offset:4px}@media(prefers-reduced-motion:no-preference){.ds-panel a{transition:color .2s,border-color .2s,background-color .2s}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Point cloud portrait",
+    "overview": "A single photograph introduces Linjie and demonstrates his work in graphics. The face stays legible as the silhouette breaks into cobalt points. A smaller blue dot repeats in the double-L mark, the navigation and the headline punctuation.\n\nFounder and researcher share a line of type. Each gets the same space below, with a globe for Bridge and a wireframe knot for research. In the archive, the original paper figures take over.",
+    "keyCharacteristics": [
+      "One portrait with two interactive views.",
+      "Two equally prominent work panels.",
+      "Full-color research figures in flat, ruled rows."
+    ],
+    "rules": [
+      {
+        "name": "The Equal Weight Rule",
+        "body": "Give Bridge and Research the same heading size, panel width and link treatment, including when they stack.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep the original portrait available when canvas rendering fails.",
+      "Do preserve author order, figure proportions and direct paper links."
+    ],
+    "donts": [
+      "Don't put the portrait inside a panel. Its edges fade into the page.",
+      "Don't use the dark theme’s lighter link blue behind white button text."
+    ]
+  }
+}

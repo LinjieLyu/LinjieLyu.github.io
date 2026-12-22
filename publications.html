@@ -1,414 +1,240 @@
-<!DOCTYPE HTML>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-    <title>Publications | Linjie Lyu</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <link rel="stylesheet" href="assets/css/main.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research & Publications | Linjie Lyu</title>
+  <meta name="description" content="Explore Linjie Lyu’s graphics and vision research, including Gaussian splatting, generative editing and inverse rendering. Read the papers and find project code.">
+  <link rel="canonical" href="https://linjielyu.github.io/publications.html">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research & Publications | Linjie Lyu">
+  <meta property="og:description" content="Explore Linjie Lyu’s graphics and vision research, including Gaussian splatting, generative editing and inverse rendering. Read the papers and find project code.">
+  <meta property="og:url" content="https://linjielyu.github.io/publications.html">
+  <meta property="og:image" content="https://linjielyu.github.io/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Linjie Lyu, founder and researcher">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" href="assets/webfonts/manrope-latin.woff2" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/css/profile.css">
+  <script src="assets/js/profile.js" defer></script>
 </head>
-
-<body class="is-preload">
-
-    <!-- Wrapper -->
-    <div id="wrapper">
-
-        <!-- Main -->
-        <div id="main">
-            <div class="inner">
-
-                <!-- Header -->
-                <header id="header">
-                    <a href="index.html" class="logo"><strong>Linjie Lyu</strong> Personal Website</a>
-                    <ul class="icons">
-                        <li><a href="https://www.linkedin.com/in/linjie-lyu-0b0715312/"
-                                class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-                        <li><a href="https://scholar.google.com/citations?user=hDKYWekAAAAJ&hl=en"
-                                class="icon solid fa-graduation-cap"><span class="label">Google Scholar</span></a></li>
-                        <li><a href="LinjieLyu-CV.pdf" class="icon solid fa-file-pdf"><span
-                                    class="label-visible">CV</span></a>
-                        </li>
-                    </ul>
-                </header>
-
-                <!-- Content -->
-                <section>
-                    <header class="main">
-                        <h1>Publications</h1>
-                    </header>
-
-                    <!-- Structure-Aware Densification -->
-                    <div class="row">
-                        <div class="col-4 col-12-small">
-                            <span class="image fit"><img src="images/publications/2026-SADGS.png" alt="" /></span>
-                        </div>
-                        <div class="col-8 col-12-small">
-                            <h3>Faster 3D Gaussian Splatting Convergence via Structure-Aware Densification</h3>
-                            <p>
-                                <strong>Linjie Lyu</strong>, Ayush Tewari, Jianchun Chen, Thomas Leimk&uuml;hler,
-                                Christian Theobalt<br />
-                                <em>SIGGRAPH 2026 Conference Track</em>
-                            </p>
-                            <details>
-                                <summary>Abstract</summary>
-                                <p>3D Gaussian Splatting enables real-time novel-view synthesis, but standard density
-                                    control can spend many iterations refining Gaussians without explicitly considering
-                                    the image structures they need to reproduce. This work introduces a
-                                    structure-aware densification strategy that analyzes multi-scale image frequency and
-                                    local orientation, then uses those cues to split Gaussians anisotropically and
-                                    consistently across views. By guiding densification toward high-frequency image
-                                    regions earlier in training, the method improves convergence speed and
-                                    reconstruction quality.</p>
-                            </details>
-                            <ul class="actions small">
-                                <li><a href="https://vcai.mpi-inf.mpg.de/projects/SAD-GS/pdf/main.pdf"
-                                        class="button small">PDF</a></li>
-                                <li><a href="https://vcai.mpi-inf.mpg.de/projects/SAD-GS/" class="button small">Project
-                                        Page</a></li>
-                                <li><a href="https://vcai.mpi-inf.mpg.de/projects/SAD-GS/pdf/suppl.pdf"
-                                        class="button small">Supplement</a></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <hr class="major" />
-
-                    <!-- OLATverse -->
-                    <div class="row">
-                        <div class="col-4 col-12-small">
-                            <span class="image fit"><img src="images/publications/2026-olatverse.png" alt="" /></span>
-                        </div>
-                        <div class="col-8 col-12-small">
-                            <h3>OLATverse: A Large-scale Real-world Object Dataset with Precise Lighting Control</h3>
-                            <p>
-                                Xilong Zhou, Jianchun Chen*, Pramod Rao*, Timo Teufel, <strong>Linjie Lyu</strong>,
-                                Tigran Minasian, Oleksandr Sotnychenko, Xiao-Xiao Long, Marc Habermann, Christian
-                                Theobalt<br />
-                                <em>CVPR 2026 (Oral)</em><br />
-                                (* Equal contribution)
-                            </p>
-                            <details>
-                                <summary>Abstract</summary>
-                                <p>OLATverse is a large-scale real-world object dataset for inverse rendering,
-                                    relighting, novel-view synthesis, and normal estimation. It contains more than nine
-                                    million images of 765 objects captured with many camera views and hundreds of
-                                    individually controlled lights. The dataset also provides calibrated cameras,
-                                    object masks, diffuse albedo, and photometric surface normals, enabling a broad
-                                    benchmark for object-centric appearance understanding under controlled
-                                    illumination.</p>
-                            </details>
-                            <ul class="actions small">
-                                <li><a href="https://arxiv.org/pdf/2511.02483" class="button small">PDF</a></li>
-                                <li><a href="https://vcai.mpi-inf.mpg.de/projects/OLATverse/"
-                                        class="button small">Project Page</a></li>
-                                <li><a href="https://arxiv.org/abs/2511.02483" class="button small">arXiv</a></li>
-                                <li><a href="https://github.com/xilongzhou/OLATverse" class="button small">Code</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <hr class="major" />
-
-                    <!-- IntrinsicEdit -->
-                    <div class="row">
-                        <div class="col-4 col-12-small">
-                            <span class="image fit"><img src="images/publications/2025-Intrinsic.png" alt="" /></span>
-                        </div>
-                        <div class="col-8 col-12-small">
-                            <h3>IntrinsicEdit: Precise generative image manipulation in intrinsic space</h3>
-                            <p>
-                                <strong>Linjie Lyu</strong>, Valentin Deschaintre, Yannick Hold-Geoffroy, Miloš Hašan,
-                                Jae Shin Yoon, Thomas Leimkühler, Christian Theobalt, Iliyan Georgiev<br />
-                                <em>Siggraph 2025 (TOG)</em>
-                            </p>
-                            <details>
-                                <summary>Abstract</summary>
-                                <p>Generative diffusion models have advanced image editing with high-quality results and
-                                    intuitive interfaces such as prompts and semantic drawing. However, these interfaces
-                                    lack precise control, and the associated methods typically specialize on a single
-                                    editing task. We introduce a versatile, generative workflow that operates in an
-                                    intrinsic-image latent space, enabling semantic, local manipulation with pixel
-                                    precision for a range of editing operations. Building atop the RGB-X diffusion
-                                    framework, we address key challenges of identity preservation and intrinsic-channel
-                                    entanglement. By incorporating exact diffusion inversion and disentangled channel
-                                    manipulation, we enable precise, efficient editing with automatic resolution of
-                                    global illumination effects -- all without additional data collection or model
-                                    fine-tuning. We demonstrate state-of-the-art performance across a variety of tasks
-                                    on complex images, including color and texture adjustments, object insertion and
-                                    removal, global relighting, and their combinations.</p>
-                            </details>
-                            <ul class="actions small">
-                                <li><a href="https://intrinsic-edit.github.io/static/pdfs/main.pdf"
-                                        class=" button small">PDF</a></li>
-                                <li><a href="https://intrinsic-edit.github.io/" class="button small">Project Page</a>
-                                </li>
-                                <li><a href="https://arxiv.org/abs/2505.08889" class="button small">arXiv</a></li>
-                                <li><a href="https://github.com/LinjieLyu/Intrinsic-Edit" class="button small">Code</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <hr class="major" />
-
-                    <!-- Manifold Sampling -->
-                    <div class="row">
-                        <div class="col-4 col-12-small">
-                            <span class="image fit"><img src="images/publications/2024-uncertainty.png" alt="" /></span>
-                        </div>
-                        <div class="col-8 col-12-small">
-                            <h3>Manifold Sampling for Differentiable Uncertainty in Radiance Fields</h3>
-                            <p>
-                                <strong>Linjie Lyu</strong>, Ayush Tewari, Marc Habermann, Shunsuke Saito, Michael
-                                Zollhoefer, Thomas Leimkühler, Christian Theobalt<br />
-                                <em>Siggraph Asia 2024</em>
-                            </p>
-                            <details>
-                                <summary>Abstract</summary>
-                                <p>Radiance fields are powerful and, hence, popular models for representing the
-                                    appearance of complex scenes. Yet, constructing them based on image observations
-                                    gives rise to ambiguities and uncertainties. We propose a versatile approach for
-                                    learning Gaussian radiance fields with explicit and fine-grained uncertainty
-                                    estimates that impose only little additional cost compared to uncertainty-agnostic
-                                    training. Our key observation is that uncertainties can be modeled as a
-                                    low-dimensional manifold in the space of radiance field parameters that is highly
-                                    amenable to Monte Carlo sampling. Importantly, our uncertainties are differentiable
-                                    and, thus, allow for gradient-based optimization of subsequent captures that
-                                    optimally reduce ambiguities. We demonstrate state-of-the-art performance on
-                                    next-best-view planning tasks, including high-dimensional illumination planning for
-                                    optimal radiance field relighting quality.</p>
-                            </details>
-                            <ul class="actions small">
-                                <li><a href="https://vcai.mpi-inf.mpg.de/projects/2024-ManifoldUncertainty/papers/main_paper.pdf"
-                                        class="button small">PDF</a></li>
-                                <li><a href="https://vcai.mpi-inf.mpg.de/projects/2024-ManifoldUncertainty/"
-                                        class="button small">Project Page</a></li>
-                                <li><a href="https://arxiv.org/abs/2409.12661" class="button small">arXiv</a></li>
-                                <li><a href="https://github.com/LinjieLyu/Manifold" class="button small">Code</a></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <hr class="major" />
-
-                    <!-- Diffusion Posterior Illumination -->
-                    <div class="row">
-                        <div class="col-4 col-12-small">
-                            <span class="image fit"><img src="images/publications/2023-diffuselight.png"
-                                    alt="" /></span>
-                        </div>
-                        <div class="col-8 col-12-small">
-                            <h3>Diffusion Posterior Illumination for Ambiguity-aware Inverse Rendering</h3>
-                            <p>
-                                <strong>Linjie Lyu</strong>, Ayush Tewari, Marc Habermann, Shunsuke Saito, Michael
-                                Zollhoefer, Thomas Leimkühler, Christian Theobalt<br />
-                                <em>Siggraph Asia 2023 (TOG)</em>
-                            </p>
-                            <details>
-                                <summary>Abstract</summary>
-                                <p>Inverse rendering, the process of inferring scene properties from images, is a
-                                    challenging inverse problem. The task is ill-posed, as many different scene
-                                    configurations can give rise to the same image. Most existing solutions incorporate
-                                    priors into the inverse-rendering pipeline to encourage plausible solutions, but
-                                    they do not consider the inherent ambiguities and the multi-modal distribution of
-                                    possible decompositions. In this work, we propose a novel scheme that integrates a
-                                    denoising diffusion probabilistic model pre-trained on natural illumination maps
-                                    into an optimization framework involving a differentiable path tracer. The proposed
-                                    method allows sampling from combinations of illumination and spatially-varying
-                                    surface materials that are, both, natural and explain the image observations. We
-                                    further conduct an extensive comparative study of different priors on illumination
-                                    used in previous work on inverse rendering. Our method excels in recovering
-                                    materials and producing highly realistic and diverse environment map samples that
-                                    faithfully explain the illumination of the input images.</p>
-                            </details>
-                            <ul class="actions small">
-                                <li><a href="https://vcai.mpi-inf.mpg.de/projects/2023-DPE/papers/main_paper.pdf"
-                                        class="button small">PDF</a></li>
-                                <li><a href="https://vcai.mpi-inf.mpg.de/projects/2023-DPE/"
-                                        class="button small">Project Page</a></li>
-                                <li><a href="https://arxiv.org/abs/2310.00362" class="button small">arXiv</a></li>
-                                <li><a href="https://github.com/LinjieLyu/DPI" class="button small">Code</a></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <hr class="major" />
-
-                    <!-- Neural Radiance Transfer Fields -->
-                    <div class="row">
-                        <div class="col-4 col-12-small">
-                            <span class="image fit"><img src="images/publications/2022-nrtf.png" alt="" /></span>
-                        </div>
-                        <div class="col-8 col-12-small">
-                            <h3>Neural Radiance Transfer Fields for Relightable Novel-view Synthesis with Global
-                                Illumination</h3>
-                            <p>
-                                <strong>Linjie Lyu</strong>, Ayush Tewari, Thomas Leimkühler, Marc Habermann, Christian
-                                Theobalt<br />
-                                <em>ECCV 2022 (Oral)</em>
-                            </p>
-                            <details>
-                                <summary>Abstract</summary>
-                                <p>Given a set of images of a scene, the re-rendering of this scene from novel views and
-                                    lighting conditions is an important and challenging problem in Computer Vision and
-                                    Graphics. On the one hand, most existing works in Computer Vision usually impose
-                                    many assumptions regarding the image formation process, e.g. direct illumination and
-                                    predefined materials, to make scene parameter estimation tractable. On the other
-                                    hand, mature Computer Graphics tools allow modeling of complex photo-realistic light
-                                    transport given all the scene parameters. Combining these approaches, we propose a
-                                    method for scene relighting under novel views by learning a neural precomputed
-                                    radiance transfer function, which implicitly handles global illumination effects
-                                    using novel environment maps. Our method can be solely supervised on a set of real
-                                    images of the scene under a single unknown lighting condition. To disambiguate the
-                                    task during training, we tightly integrate a differentiable path tracer in the
-                                    training process and propose a combination of a synthesized OLAT and a real image
-                                    loss. Results show that the recovered disentanglement of scene parameters improves
-                                    significantly over the current state of the art and, thus, also our re-rendering
-                                    results are more realistic and accurate.</p>
-                            </details>
-                            <ul class="actions small">
-                                <li><a href="https://people.mpi-inf.mpg.de/~llyu/projects/2022-NRTF/data/paper.pdf"
-                                        class="button small">PDF</a></li>
-                                <li><a href="https://people.mpi-inf.mpg.de/~mhaberma/projects/2022-NRTF/index.htm"
-                                        class="button small">Project Page</a></li>
-                                <li><a href="https://arxiv.org/abs/2207.13607" class="button small">arXiv</a></li>
-                                <li><a href="https://github.com/LinjieLyu/NRTF" class="button small">Code</a></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <hr class="major" />
-
-                    <!-- Efficient and Differentiable Shadow -->
-                    <div class="row">
-                        <div class="col-4 col-12-small">
-                            <span class="image fit"><img src="images/publications/teaserdiffshadow.png" alt="" /></span>
-                        </div>
-                        <div class="col-8 col-12-small">
-                            <h3>Efficient and Differentiable Shadow Computation for Inverse Problems</h3>
-                            <p>
-                                <strong>Linjie Lyu</strong>, Marc Habermann, Lingjie Liu, Mallikarjun B R, Ayush Tewari,
-                                Christian Theobalt<br />
-                                <em>ICCV 2021</em>
-                            </p>
-                            <details>
-                                <summary>Abstract</summary>
-                                <p>Differentiable rendering has received increasing interest for image-based inverse
-                                    problems. It can benefit traditional optimization-based solutions to inverse
-                                    problems, but also allows for self-supervision of learning-based approaches for
-                                    which training data with ground truth annotation is hard to obtain. However,
-                                    existing differentiable renderers either do not model visibility of the light
-                                    sources from the different points in the scene, responsible for shadows in the
-                                    images, or are too slow for being used to train deep architectures over thousands of
-                                    iterations. To this end, we propose an accurate yet efficient approach for
-                                    differentiable visibility and soft shadow computation. Our approach is based on the
-                                    spherical harmonics approximations of the scene illumination and visibility, where
-                                    the occluding surface is approximated with spheres. This allows for a significantly
-                                    more efficient shadow computation compared to methods based on ray tracing. As our
-                                    formulation is differentiable, it can be used to solve inverse problems such as
-                                    texture, illumination, rigid pose, and geometric deformation recovery from images
-                                    using analysis-by-synthesis optimization.</p>
-                            </details>
-                            <ul class="actions small">
-                                <li><a href="https://people.mpi-inf.mpg.de/~mhaberma/projects/2021-diffshadow/data/paper.pdf"
-                                        class="button small">PDF</a></li>
-                                <li><a href="https://people.mpi-inf.mpg.de/~mhaberma/projects/2021-diffshadow/"
-                                        class="button small">Project Page</a></li>
-                                <li><a href="http://arxiv.org/abs/2104.00359" class="button small">arXiv</a></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <hr class="major" />
-
-                    <!-- GVV Differentiable Renderer -->
-                    <div class="row">
-                        <div class="col-4 col-12-small">
-                            <span class="image fit"><img src="images/publications/teaserRender.png" alt="" /></span>
-                        </div>
-                        <div class="col-8 col-12-small">
-                            <h3>Differentiable Rendering Tool</h3>
-                            <p>
-                                Marc Habermann, Mallikarjun B R, Ayush Tewari, <strong>Linjie Lyu</strong>, Christian
-                                Theobalt<br />
-                                <em>GitHub</em>
-                            </p>
-                            <details>
-                                <summary>Abstract</summary>
-                                <p>This is a simple and efficient differentiable rasterization-based renderer which has
-                                    been used in several GVV publications. The implementation is free of most
-                                    third-party libraries such as OpenGL. The core implementation is in CUDA and C++. We
-                                    use the layer as a custom Tensorflow op. Features include: shading based on
-                                    spherical harmonics, various visualizations (normals, UVs, phong-shaded), texture
-                                    map lookups, and multi-view rendering in a single batch.</p>
-                            </details>
-                            <ul class="actions small">
-                                <li><a href="https://github.com/aytewari/GVV-Differentiable-CUDA-Renderer"
-                                        class="button small">GitHub</a></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                </section>
-
-            </div>
-        </div>
-
-        <!-- Sidebar -->
-        <div id="sidebar">
-            <div class="inner">
-
-                <!-- Search -->
-                <section id="search" class="alt">
-                    <form method="post" action="#">
-                        <input type="text" name="query" id="query" placeholder="Search" />
-                    </form>
-                </section>
-
-                <!-- Menu -->
-                <nav id="menu">
-                    <header class="major">
-                        <h2>Menu</h2>
-                    </header>
-                    <ul>
-                        <li><a href="index.html">Homepage</a></li>
-                        <li><a href="publications.html">Publications</a></li>
-                        <li><a href="index.html#education">Education</a></li>
-                        <li><a href="index.html#contact">Contact</a></li>
-                    </ul>
-                </nav>
-
-                <!-- Section -->
-                <section>
-                    <header class="major">
-                        <h2>Get in touch</h2>
-                    </header>
-                    <p>Feel free to reach out for collaborations or opportunities.</p>
-                    <ul class="contact">
-                        <li class="icon solid fa-envelope"><a href="mailto:llyu@mpi-inf.mpg.de">llyu@mpi-inf.mpg.de</a>
-                        </li>
-                    </ul>
-                </section>
-
-                <!-- Footer -->
-                <footer id="footer">
-                    <p class="copyright">&copy; Linjie Lyu. All rights reserved. Design: <a
-                            href="https://html5up.net">HTML5 UP</a>.</p>
-                </footer>
-
-            </div>
-        </div>
-
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="index.html#top" aria-label="Linjie Lyu home">
+      <svg viewBox="0 0 62 36" fill="currentColor" aria-hidden="true">
+        <path d="M8 1h9l-6 26h14l-2 8H0zm24 0h9l-6 26h14l-2 8H24z"/>
+        <circle cx="56" cy="30.5" r="4.5" fill="var(--blue)"/>
+      </svg>
+    </a>
+    <nav aria-label="Main" id="navigation">
+      <a href="index.html#top">Home</a>
+      <a href="index.html#work">Work</a>
+      <a href="publications.html" aria-current="page">Publications</a>
+      <a href="index.html#education">Education</a>
+    </nav>
+    <div class="actions">
+      <button type="button" class="circle theme" aria-label="Switch to dark mode" hidden>
+        <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#moon"/></svg><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#sun"/></svg>
+      </button>
+      <a href="#contact" class="button ink">Get in touch <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a>
+      <button type="button" class="circle menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation" hidden>
+        <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#menu"/></svg><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#close"/></svg>
+      </button>
     </div>
+  </header>
+  <main class="wrap archive" id="main">
+    <div class="section-heading">
+      <h1>Publications<span class="dot">.</span></h1>
+      <a class="text-link" href="https://scholar.google.com/citations?user=hDKYWekAAAAJ&amp;hl=en">Google Scholar <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a>
+    </div>
+    <div class="filter" hidden>
+      <label><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#search"/></svg>
+        <input type="search" aria-label="Search publications" placeholder="Title, author, venue or year">
+      </label>
+      <p role="status"></p>
+    </div>
+    <section aria-label="Papers and software">
+      <article class="publication" id="sad-gs">
+        <img src="images/publications/2026-SADGS.png" width="658" height="302" alt="">
+        <div>
+          <h2>Faster 3D Gaussian Splatting Convergence via Structure-Aware Densification</h2>
+          <p class="venue">SIGGRAPH 2026 Conference Track</p>
+          <p><strong>Linjie Lyu</strong>, Ayush Tewari, Jianchun Chen, Thomas Leimkühler, Christian Theobalt</p>
+          <ul class="resources">
+            <li><a href="https://vcai.mpi-inf.mpg.de/projects/SAD-GS/pdf/main.pdf">PDF <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://vcai.mpi-inf.mpg.de/projects/SAD-GS/">Project page <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://vcai.mpi-inf.mpg.de/projects/SAD-GS/pdf/suppl.pdf">Supplement <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+          </ul>
+          <details>
+            <summary>Abstract</summary>
+            <p>3D Gaussian Splatting enables real-time novel-view synthesis, but standard density control can spend many iterations refining Gaussians without explicitly considering the image structures they need to reproduce. This work introduces a structure-aware densification strategy that analyzes multi-scale image frequency and local orientation, then uses those cues to split Gaussians anisotropically and consistently across views. By guiding densification toward high-frequency image regions earlier in training, the method improves convergence speed and reconstruction quality.</p>
+          </details>
+        </div>
+      </article>
 
-    <!-- Scripts -->
-    <script src="assets/js/jquery.min.js"></script>
-    <script src="assets/js/browser.min.js"></script>
-    <script src="assets/js/breakpoints.min.js"></script>
-    <script src="assets/js/util.js"></script>
-    <script src="assets/js/main.js"></script>
+      <article class="publication" id="olatverse">
+        <img src="images/publications/2026-olatverse.png" width="1112" height="643" alt="">
+        <div>
+          <h2>OLATverse: A Large-scale Real-world Object Dataset with Precise Lighting Control</h2>
+          <p class="venue">CVPR 2026 (Oral)</p>
+          <p>Xilong Zhou, Jianchun Chen*, Pramod Rao*, Timo Teufel, <strong>Linjie Lyu</strong>, Tigran Minasian, Oleksandr Sotnychenko, Xiao-Xiao Long, Marc Habermann, Christian Theobalt <small>(* Equal contribution)</small></p>
+          <ul class="resources">
+            <li><a href="https://arxiv.org/pdf/2511.02483">PDF <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://vcai.mpi-inf.mpg.de/projects/OLATverse/">Project page <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://arxiv.org/abs/2511.02483">arXiv <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://github.com/xilongzhou/OLATverse">Code <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+          </ul>
+          <details>
+            <summary>Abstract</summary>
+            <p>OLATverse is a large-scale real-world object dataset for inverse rendering, relighting, novel-view synthesis, and normal estimation. It contains more than nine million images of 765 objects captured with many camera views and hundreds of individually controlled lights. The dataset also provides calibrated cameras, object masks, diffuse albedo, and photometric surface normals, enabling a broad benchmark for object-centric appearance understanding under controlled illumination.</p>
+          </details>
+        </div>
+      </article>
 
+      <article class="publication" id="intrinsic-edit">
+        <img src="images/publications/2025-Intrinsic.png" width="532" height="352" alt="" loading="lazy">
+        <div>
+          <h2>IntrinsicEdit: Precise generative image manipulation in intrinsic space</h2>
+          <p class="venue">SIGGRAPH 2025 (TOG)</p>
+          <p><strong>Linjie Lyu</strong>, Valentin Deschaintre, Yannick Hold-Geoffroy, Miloš Hašan, Jae Shin Yoon, Thomas Leimkühler, Christian Theobalt, Iliyan Georgiev</p>
+          <ul class="resources">
+            <li><a href="https://intrinsic-edit.github.io/static/pdfs/main.pdf">PDF <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://intrinsic-edit.github.io/">Project page <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://arxiv.org/abs/2505.08889">arXiv <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://github.com/LinjieLyu/Intrinsic-Edit">Code <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+          </ul>
+          <details>
+            <summary>Abstract</summary>
+            <p>Generative diffusion models have advanced image editing with high-quality results and intuitive interfaces such as prompts and semantic drawing. However, these interfaces lack precise control, and the associated methods typically specialize on a single editing task. We introduce a versatile, generative workflow that operates in an intrinsic-image latent space, enabling semantic, local manipulation with pixel precision for a range of editing operations. Building atop the RGB-X diffusion framework, we address key challenges of identity preservation and intrinsic-channel entanglement. By incorporating exact diffusion inversion and disentangled channel manipulation, we enable precise, efficient editing with automatic resolution of global illumination effects -- all without additional data collection or model fine-tuning. We demonstrate state-of-the-art performance across a variety of tasks on complex images, including color and texture adjustments, object insertion and removal, global relighting, and their combinations.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="publication" id="manifold">
+        <img src="images/publications/2024-uncertainty.png" width="1097" height="382" alt="" loading="lazy">
+        <div>
+          <h2>Manifold Sampling for Differentiable Uncertainty in Radiance Fields</h2>
+          <p class="venue">SIGGRAPH Asia 2024</p>
+          <p><strong>Linjie Lyu</strong>, Ayush Tewari, Marc Habermann, Shunsuke Saito, Michael Zollhoefer, Thomas Leimkühler, Christian Theobalt</p>
+          <ul class="resources">
+            <li><a href="https://vcai.mpi-inf.mpg.de/projects/2024-ManifoldUncertainty/papers/main_paper.pdf">PDF <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://vcai.mpi-inf.mpg.de/projects/2024-ManifoldUncertainty/">Project page <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://arxiv.org/abs/2409.12661">arXiv <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://github.com/LinjieLyu/Manifold">Code <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+          </ul>
+          <details>
+            <summary>Abstract</summary>
+            <p>Radiance fields are powerful and, hence, popular models for representing the appearance of complex scenes. Yet, constructing them based on image observations gives rise to ambiguities and uncertainties. We propose a versatile approach for learning Gaussian radiance fields with explicit and fine-grained uncertainty estimates that impose only little additional cost compared to uncertainty-agnostic training. Our key observation is that uncertainties can be modeled as a low-dimensional manifold in the space of radiance field parameters that is highly amenable to Monte Carlo sampling. Importantly, our uncertainties are differentiable and, thus, allow for gradient-based optimization of subsequent captures that optimally reduce ambiguities. We demonstrate state-of-the-art performance on next-best-view planning tasks, including high-dimensional illumination planning for optimal radiance field relighting quality.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="publication" id="dpi">
+        <img src="images/publications/2023-diffuselight.png" width="526" height="446" alt="" loading="lazy">
+        <div>
+          <h2>Diffusion Posterior Illumination for Ambiguity-aware Inverse Rendering</h2>
+          <p class="venue">SIGGRAPH Asia 2023 (TOG)</p>
+          <p><strong>Linjie Lyu</strong>, Ayush Tewari, Marc Habermann, Shunsuke Saito, Michael Zollhoefer, Thomas Leimkühler, Christian Theobalt</p>
+          <ul class="resources">
+            <li><a href="https://vcai.mpi-inf.mpg.de/projects/2023-DPE/papers/main_paper.pdf">PDF <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://vcai.mpi-inf.mpg.de/projects/2023-DPE/">Project page <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://arxiv.org/abs/2310.00362">arXiv <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://github.com/LinjieLyu/DPI">Code <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+          </ul>
+          <details>
+            <summary>Abstract</summary>
+            <p>Inverse rendering, the process of inferring scene properties from images, is a challenging inverse problem. The task is ill-posed, as many different scene configurations can give rise to the same image. Most existing solutions incorporate priors into the inverse-rendering pipeline to encourage plausible solutions, but they do not consider the inherent ambiguities and the multi-modal distribution of possible decompositions. In this work, we propose a novel scheme that integrates a denoising diffusion probabilistic model pre-trained on natural illumination maps into an optimization framework involving a differentiable path tracer. The proposed method allows sampling from combinations of illumination and spatially-varying surface materials that are, both, natural and explain the image observations. We further conduct an extensive comparative study of different priors on illumination used in previous work on inverse rendering. Our method excels in recovering materials and producing highly realistic and diverse environment map samples that faithfully explain the illumination of the input images.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="publication" id="nrtf">
+        <img src="images/publications/2022-nrtf.png" width="542" height="340" alt="" loading="lazy">
+        <div>
+          <h2>Neural Radiance Transfer Fields for Relightable Novel-view Synthesis with Global Illumination</h2>
+          <p class="venue">ECCV 2022 (Oral)</p>
+          <p><strong>Linjie Lyu</strong>, Ayush Tewari, Thomas Leimkühler, Marc Habermann, Christian Theobalt</p>
+          <ul class="resources">
+            <li><a href="mpi/projects/2022-NRTF/data/paper.pdf">PDF <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="mpi/projects/2022-NRTF/index.htm">Project page <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="mpi/projects/2022-NRTF/data/supp.pdf">Supplement <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://arxiv.org/abs/2207.13607">arXiv <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://github.com/LinjieLyu/NRTF">Code <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+          </ul>
+          <details>
+            <summary>Abstract</summary>
+            <p>Given a set of images of a scene, the re-rendering of this scene from novel views and lighting conditions is an important and challenging problem in Computer Vision and Graphics. On the one hand, most existing works in Computer Vision usually impose many assumptions regarding the image formation process, e.g. direct illumination and predefined materials, to make scene parameter estimation tractable. On the other hand, mature Computer Graphics tools allow modeling of complex photo-realistic light transport given all the scene parameters. Combining these approaches, we propose a method for scene relighting under novel views by learning a neural precomputed radiance transfer function, which implicitly handles global illumination effects using novel environment maps. Our method can be solely supervised on a set of real images of the scene under a single unknown lighting condition. To disambiguate the task during training, we tightly integrate a differentiable path tracer in the training process and propose a combination of a synthesized OLAT and a real image loss. Results show that the recovered disentanglement of scene parameters improves significantly over the current state of the art and, thus, also our re-rendering results are more realistic and accurate.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="publication" id="shadows">
+        <img src="images/publications/teaserdiffshadow.png" width="911" height="729" alt="" loading="lazy">
+        <div>
+          <h2>Efficient and Differentiable Shadow Computation for Inverse Problems</h2>
+          <p class="venue">ICCV 2021</p>
+          <p><strong>Linjie Lyu</strong>, Marc Habermann, Lingjie Liu, Mallikarjun B R, Ayush Tewari, Christian Theobalt</p>
+          <ul class="resources">
+            <li><a href="mpi/projects/2021-diffshadow/data/paper.pdf">PDF <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="mpi/projects/2021-diffshadow/index.htm">Project page <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="mpi/projects/2021-diffshadow/data/supp.pdf">Supplement <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+            <li><a href="https://arxiv.org/abs/2104.00359">arXiv <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+          </ul>
+          <details>
+            <summary>Abstract</summary>
+            <p>Differentiable rendering has received increasing interest for image-based inverse problems. It can benefit traditional optimization-based solutions to inverse problems, but also allows for self-supervision of learning-based approaches for which training data with ground truth annotation is hard to obtain. However, existing differentiable renderers either do not model visibility of the light sources from the different points in the scene, responsible for shadows in the images, or are too slow for being used to train deep architectures over thousands of iterations. To this end, we propose an accurate yet efficient approach for differentiable visibility and soft shadow computation. Our approach is based on the spherical harmonics approximations of the scene illumination and visibility, where the occluding surface is approximated with spheres. This allows for a significantly more efficient shadow computation compared to methods based on ray tracing. As our formulation is differentiable, it can be used to solve inverse problems such as texture, illumination, rigid pose, and geometric deformation recovery from images using analysis-by-synthesis optimization.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="publication" id="renderer">
+        <img src="images/publications/teaserRender.png" width="553" height="483" alt="" loading="lazy">
+        <div>
+          <h2>Differentiable Rendering Tool</h2>
+          <p>Marc Habermann, Mallikarjun B R, Ayush Tewari, <strong>Linjie Lyu</strong>, Christian Theobalt</p>
+          <ul class="resources">
+            <li><a href="https://github.com/aytewari/GVV-Differentiable-CUDA-Renderer">GitHub <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a></li>
+          </ul>
+          <details>
+            <summary>Abstract</summary>
+            <p>This is a simple and efficient differentiable rasterization-based renderer which has been used in several GVV publications. The implementation is free of most third-party libraries such as OpenGL. The core implementation is in CUDA and C++. We use the layer as a custom Tensorflow op. Features include: shading based on spherical harmonics, various visualizations (normals, UVs, phong-shaded), texture map lookups, and multi-view rendering in a single batch.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap" id="contact">
+    <div class="contact">
+      <div>
+        <h2>Get in touch<span class="dot">.</span></h2>
+        <p>Have a sourcing question or a research idea? I’d love to hear from you.</p>
+      </div>
+      <div class="email">
+        <a href="mailto:linjie.lyu@bridge.supply">linjie.lyu@bridge.supply</a>
+        <button type="button" class="circle copy" aria-label="Copy email address" title="Copy email address" hidden>
+          <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#copy"/></svg><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#check"/></svg>
+        </button>
+        <span role="status"></span>
+      </div>
+    </div>
+    <div class="bottom">
+      <small>© Linjie Lyu</small>
+      <ul class="socials" aria-label="Profiles">
+        <li><a href="https://www.linkedin.com/in/linjie-lyu-0b0715312/"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#linkedin"/></svg>LinkedIn</a></li>
+        <li><a href="https://scholar.google.com/citations?user=hDKYWekAAAAJ&amp;hl=en"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#scholar"/></svg>Google Scholar</a></li>
+        <li><a href="https://github.com/LinjieLyu"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#github"/></svg>GitHub</a></li>
+      </ul>
+      <a href="#top">Back to top <svg aria-hidden="true" class="icon up"><use href="assets/icons.svg#arrow"/></svg></a>
+    </div>
+  </footer>
 </body>
-
 </html>
