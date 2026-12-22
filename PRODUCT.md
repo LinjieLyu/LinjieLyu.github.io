@@ -21,7 +21,7 @@ Institute for Informatics focused on computer graphics and vision.
 ## Evidence and constraints
 
 Keep both `index.html` and `publications.html` addressable on GitHub Pages.
-The project includes Linjie's portrait in `images/profile1.jpg`, research
+The project includes Linjie's portrait in `images/profile3.jpg`, research
 figures in `images/publications/`, and `LinjieLyu-CV.pdf`. Preserve the
 publication records, author credits, project links, education, and access to
 the original papers. Use the Bridge address for contact.

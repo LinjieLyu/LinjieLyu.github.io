@@ -159,8 +159,24 @@ nav a[aria-current]::after {
   display: grid;
   place-items: center;
 }
-.visual > img { width: 56%; height: auto; max-height: 88%; object-fit: cover; border-radius: 50%; filter: grayscale(1); }
-.visual.ready img { position: absolute; opacity: 0; }
+/* Keep the face centered in the photo fallback when canvas is unavailable. */
+.visual picture {
+  position: relative;
+  width: 56%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.visual img {
+  position: absolute;
+  width: 250%;
+  max-width: none;
+  height: auto;
+  left: -105%;
+  top: -25%;
+  filter: grayscale(1);
+}
+.visual.ready picture { opacity: 0; }
 @media (scripting: enabled) {
   .visual:not(.fallback) img { opacity: 0; }
 }
