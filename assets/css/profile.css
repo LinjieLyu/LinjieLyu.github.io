@@ -336,18 +336,19 @@ footer { margin-top: clamp(72px, 8vw, 120px); }
 @media (max-width: 510px) {
   .work article { padding: 26px; }
   .work :is(canvas, img) { width: 49%; right: -11%; top: 55%; }
-  .work p { max-width: 70%; font-size: .92rem; }
+  .work p { max-width: 66%; font-size: .92rem; }
   .email { gap: 8px; }
   .email a { font-size: clamp(1rem, 5.6vw, 1.45rem); }
 }
 @media (max-width: 385px) {
-  .actions { gap: 0; }
+  .actions { gap: 5px; }
+  .actions .button { padding-inline: 12px; }
   .intro .socials, .bottom .socials { gap: 12px; }
   .socials a { font-size: .765rem; }
   .buttons .button { padding-inline: 14px; }
   .filter label { padding-inline: 10px; gap: 8px; }
   .work article { padding: 21px; }
-  .work p { max-width: 76%; }
+  .work p { max-width: 69%; }
   .work :is(canvas, img) { right: -15%; }
   .paper { grid-template-columns: 1fr; }
   .paper img { grid-row: auto; max-width: 72%; margin-bottom: 10px; }

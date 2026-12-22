@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Linjie Lyu | Bridge Co-founder & Computer Graphics Researcher</title>
-  <meta name="description" content="Linjie Lyu is CTO and co-founder of Bridge and a computer graphics researcher. Explore his AI work in sourcing, 3D vision and generative image editing.">
+  <meta name="description" content="Linjie Lyu, co-founder and CTO of Bridge, builds AI tools for sourcing custom parts from China and researches 3D reconstruction and image editing.">
   <link rel="canonical" href="https://linjielyu.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Linjie Lyu | Bridge Co-founder & Computer Graphics Researcher">
-  <meta property="og:description" content="Linjie Lyu is CTO and co-founder of Bridge and a computer graphics researcher. Explore his AI work in sourcing, 3D vision and generative image editing.">
+  <meta property="og:description" content="Linjie Lyu, co-founder and CTO of Bridge, builds AI tools for sourcing custom parts from China and researches 3D reconstruction and image editing.">
   <meta property="og:url" content="https://linjielyu.github.io/">
   <meta property="og:image" content="https://linjielyu.github.io/images/share.jpg?v=4">
   <meta property="og:image:width" content="1200">
@@ -35,6 +35,10 @@
     "image": "https://linjielyu.github.io/images/profile1.jpg",
     "jobTitle": "CTO and Co-founder",
     "worksFor": { "@type": "Organization", "name": "Bridge", "url": "https://bridge.supply/" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Saarland University" },
+      { "@type": "CollegeOrUniversity", "name": "Tsinghua University" }
+    ],
     "knowsAbout": ["Computer graphics", "Computer vision", "AI for sourcing", "Inverse rendering"],
     "sameAs": ["https://www.linkedin.com/in/linjie-lyu-0b0715312/", "https://github.com/LinjieLyu", "https://scholar.google.com/citations?user=hDKYWekAAAAJ"]
   }
@@ -70,10 +74,10 @@
       <div class="intro">
         <h1 id="name">Linjie Lyu<span class="dot">.</span></h1>
         <p class="roles">Founder <span>/</span> Researcher</p>
-        <p class="bio">I’m CTO and co-founder of <a href="https://www.linkedin.com/company/bridgesupply/posts/?feedView=all">Bridge</a>, an AI buyer for sourcing from China. My Ph.D. research at the <a href="#education">Max Planck Institute for Informatics</a> focused on graphics and vision.</p>
+        <p class="bio">As co-founder and CTO of <a href="https://bridge.supply/">Bridge</a>, I build AI tools for sourcing custom parts from China. My Ph.D. research at the <a href="#education">Max Planck Institute for Informatics</a> focused on reconstructing 3D scenes from photos.</p>
         <div class="buttons">
           <a class="button primary" href="#work">Explore work <svg aria-hidden="true" class="icon down"><use href="assets/icons.svg#arrow"/></svg></a>
-          <a class="button" href="LinjieLyu-CV.pdf"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#file"/></svg> View CV</a>
+          <a class="button" href="LinjieLyu-CV.pdf?v=2026-12"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#file"/></svg> View CV</a>
         </div>
         <ul class="socials" aria-label="Profiles">
           <li><a href="https://www.linkedin.com/in/linjie-lyu-0b0715312/"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#linkedin"/></svg>LinkedIn</a></li>
@@ -95,13 +99,13 @@
       <article id="bridge">
         <img src="images/globe.svg" width="500" height="500" alt="">
         <h2>Bridge</h2>
-        <p>We help buyers find verified factories in China, compare quotes, and check parts against their specifications.</p>
+        <p>We help buyers compare quotes from verified factories and check finished parts against the original drawing.</p>
         <a class="text-link" href="https://bridge.supply/">Explore Bridge <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a>
       </article>
       <article id="research">
         <canvas aria-hidden="true"></canvas>
         <h2>Research</h2>
-        <p>I study how to reconstruct 3D scenes from photos and edit their lighting, materials, and geometry.</p>
+        <p>I’m the first author of six papers on 3D reconstruction and image editing, including work at Adobe Research.</p>
         <a class="text-link" href="#publications">Selected publications <svg aria-hidden="true" class="icon down"><use href="assets/icons.svg#arrow"/></svg></a>
       </article>
     </section>
@@ -115,7 +119,7 @@
         <img src="images/publications/2026-SADGS.png" width="658" height="302" loading="lazy" alt="">
         <div>
           <h3>SAD-GS</h3>
-          <p>Faster 3D Gaussian splatting with structure-aware densification.</p>
+          <p>Our 3D Gaussian splatting method trained 2.8× faster than FastGS-Big on average across three benchmarks.</p>
         </div>
         <span>SIGGRAPH 2026</span>
         <span class="circle"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg><span class="sr-only">Read PDF</span></span>
@@ -124,7 +128,7 @@
         <img src="images/publications/2025-Intrinsic.png" width="532" height="352" loading="lazy" alt="">
         <div>
           <h3>IntrinsicEdit</h3>
-          <p>Precise generative image editing in intrinsic space.</p>
+          <p>Add or remove an object in a photo and its shadows and reflections change with it.</p>
         </div>
         <span>SIGGRAPH 2025</span>
         <span class="circle"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg><span class="sr-only">Read PDF</span></span>
@@ -133,7 +137,7 @@
         <img src="images/publications/2024-uncertainty.png" width="1097" height="382" loading="lazy" alt="">
         <div>
           <h3>Manifold Sampling</h3>
-          <p>Estimating uncertainty in radiance fields to plan better camera views.</p>
+          <p>Choose the next camera angle or lighting setup to improve a 3D reconstruction.</p>
         </div>
         <span>SIGGRAPH Asia 2024</span>
         <span class="circle"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg><span class="sr-only">Read PDF</span></span>
@@ -142,7 +146,7 @@
         <img src="images/publications/2023-diffuselight.png" width="526" height="446" loading="lazy" alt="">
         <div>
           <h3>Diffusion Posterior Illumination</h3>
-          <p>Exploring how different lighting and materials can explain the same image.</p>
+          <p>See how different combinations of lighting and materials can produce the same image.</p>
         </div>
         <span>SIGGRAPH Asia 2023</span>
         <span class="circle"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg><span class="sr-only">Read PDF</span></span>
@@ -152,14 +156,14 @@
     <section class="wrap section education" id="education">
       <div>
         <h2>Education</h2>
-        <a class="text-link" href="LinjieLyu-CV.pdf">View CV <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a>
+        <a class="text-link" href="LinjieLyu-CV.pdf?v=2026-12">View CV <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#external"/></svg></a>
       </div>
       <ol>
         <li>
           <h3>Ph.D. in Computer Graphics and Vision</h3>
           <span class="dates">Jun 2021 – Jan 2026</span>
-          <p><a href="https://www.mpi-inf.mpg.de/">Max Planck Institute for Informatics</a>, Germany<br>
-            Advised by <a href="https://people.mpi-inf.mpg.de/~theobalt/">Christian Theobalt</a></p>
+          <p><a href="https://www.mpi-inf.mpg.de/news/detail/linjie-lyu-receives-phd">Saarland University</a>, Germany<br>
+            Research at the <a href="https://www.mpi-inf.mpg.de/">Max Planck Institute for Informatics</a> with <a href="https://people.mpi-inf.mpg.de/~theobalt/">Christian Theobalt</a></p>
         </li>
         <li>
           <h3>Graduate Studies in Computer Science</h3>
