@@ -7,6 +7,8 @@
   const context = canvas.getContext('2d')
   const controls = visual.querySelector('.modes')
   const buttons = controls.querySelectorAll('button')
+  const divider = visual.querySelector('.split')
+  const slider = divider.querySelector('input')
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   if (!context || !window.Path2D) {
     visual.classList.add('fallback')
@@ -89,8 +91,9 @@
         const luma = clamp((value - 7) / 238)
         if (x % 5 === 0 && y % 5 === 0) {
           samples.push({
-            x: offsetX + x + random() * 2,
-            y: offsetY + y + random() * 2,
+            // Jitter the sampling grid to avoid moiré when scaled down.
+            x: offsetX + x + random() * 4 - 1,
+            y: offsetY + y + random() * 4 - 1,
             tone: luma, opacity: smooth((h - y) / 222)
           })
         }
@@ -139,11 +142,11 @@
     cloud.clearRect(0, 0, width, height)
     for (const p of samples) {
       const shade = dark ? p.tone : 1 - p.tone
-      p.r = 1.15 + 1.4 * shade
+      p.r = (dark ? 1.48 : 1.15) + 1.4 * shade
       p.color = dark
         ? (shade > .6 ? '#9dd6ff' : '#337cff')
         : (shade > .66 ? '#174de6' : '#569dff')
-      p.alpha = (.32 + shade * .68) * p.opacity
+      p.alpha = (dark ? .5 + shade * .5 : .32 + shade * .68) * p.opacity
       cloud.fillStyle = p.color
       cloud.globalAlpha = p.alpha
       stamp(cloud, p.x, p.y, p.r)
@@ -171,25 +174,60 @@
     context.restore()
   }
 
-  let blend = 0
-  let target = 0
+  let cut = 1
+  let sweep = null
+  let comparing = false
+  let track = width
   let frame = 0
   let strength = 0
   let pointerX = 0
   let pointerY = 0
-  function paint() {
+  // Keep the drag handle and the reveal aligned through object-fit letterboxing.
+  function measure() {
+    const scale = Math.min(canvas.clientWidth / width, canvas.clientHeight / height)
+    if (scale) track = canvas.clientWidth * .66 / scale
+    schedule()
+  }
+
+  function moveTo(value, duration) {
+    sweep = !duration || reduce.matches || cut === value ? null : { from: cut, to: value, duration }
+    if (!sweep) cut = value
+    strength = 0
+    schedule()
+  }
+
+  function paint(now) {
     frame = 0
-    blend += (target - blend) * .16
-    if (reduce.matches || Math.abs(target - blend) < .01) blend = target
-    context.clearRect(0, 0, width, height)
-    if (blend < 1) {
-      context.globalAlpha = 1 - blend
-      context.drawImage(photo.canvas, 0, 0)
+    if (sweep) {
+      sweep.start ??= now
+      const t = reduce.matches ? 1 : clamp((now - sweep.start) / sweep.duration)
+      cut = sweep.from + (sweep.to - sweep.from) * smooth(t)
+      if (t === 1) {
+        cut = sweep.to
+        sweep = null
+      }
     }
-    if (blend > 0) {
-      context.globalAlpha = blend
+    if (comparing) divider.style.setProperty('--cut', cut * 100 + '%')
+    const x = Math.round(clamp(.5 + (cut - .5) * track / width) * width)
+    context.clearRect(0, 0, width, height)
+    context.globalAlpha = 1
+    if (cut === 1 && !comparing) context.drawImage(photo.canvas, 0, 0)
+    else if (cut === 0 && !comparing) {
       context.drawImage(cloud.canvas, 0, 0)
-      if (blend === 1 && strength > .01) ripple()
+      if (strength > .01) ripple()
+    } else {
+      if (x > 0) context.drawImage(photo.canvas, 0, 0, x, height, 0, 0, x, height)
+      if (x < width) context.drawImage(cloud.canvas, x, 0, width - x, height, x, 0, width - x, height)
+      // A narrow band of the actual samples traces the moving scan front.
+      if (sweep) {
+        context.fillStyle = '#518cff'
+        for (const point of samples) {
+          const distance = Math.abs(point.x - x)
+          if (distance > 24) continue
+          context.globalAlpha = point.opacity * (1 - distance / 24)
+          stamp(context, point.x, point.y, point.r + 1.4)
+        }
+      }
     }
     for (const p of loose) {
       const dx = p.x - pointerX
@@ -200,7 +238,7 @@
       stamp(context, p.x + dx * push, p.y + dy * push, p.r)
     }
     strength = strength < .02 ? 0 : strength * .86
-    if (strength > .01 || target !== blend) schedule()
+    if (strength > .01 || sweep) schedule()
   }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(paint)
@@ -215,23 +253,41 @@
       if (error.name === 'SecurityError') return
       throw error
     }
-    paint()
+    if (!reduce.matches && !location.hash) {
+      renderCloud()
+      cut = 0
+      moveTo(1, 740)
+    }
+    measure()
+    new ResizeObserver(measure).observe(canvas)
     visual.classList.add('ready')
     controls.hidden = false
+    function readSlider() {
+      slider.setAttribute('aria-valuetext', slider.value + '% portrait')
+      return slider.valueAsNumber / 100
+    }
+    slider.addEventListener('input', () => moveTo(readSlider(), 0))
     buttons.forEach((button, index) => {
       button.addEventListener('click', () => {
-        if (index === 1 && !cloud) renderCloud()
-        target = index
+        if (index && !cloud) renderCloud()
+        comparing = index === 1
+        divider.hidden = !comparing
+        controls.style.setProperty('--mode', index * 100 + '%')
         buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)))
-        schedule()
+        const value = comparing ? readSlider() : (index === 0 ? 1 : 0)
+        moveTo(value, comparing ? 300 : 480)
       })
+    })
+    reduce.addEventListener('change', () => {
+      strength = 0
+      schedule()
     })
     window.addEventListener('themechange', () => {
       if (cloud) renderCloud()
       schedule()
     })
     canvas.addEventListener('pointermove', event => {
-      if (reduce.matches || event.pointerType === 'touch') return
+      if (reduce.matches || comparing || sweep || event.pointerType === 'touch') return
       const box = canvas.getBoundingClientRect()
       const scale = Math.min(box.width / width, box.height / height)
       pointerX = (event.clientX - box.left - box.width / 2) / scale + width / 2

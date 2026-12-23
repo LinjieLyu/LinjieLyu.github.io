@@ -4,6 +4,7 @@
   const menu = document.querySelector('.menu')
   const nav = document.querySelector('nav')
   const compact = matchMedia('(max-width: 850px)')
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 
   function labelTheme() {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
@@ -12,11 +13,25 @@
 
   theme.hidden = false
   labelTheme()
-  theme.addEventListener('click', () => {
+  function switchTheme() {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
     try { localStorage.setItem('theme', root.dataset.theme) } catch {}
     labelTheme()
     window.dispatchEvent(new Event('themechange'))
+  }
+
+  theme.addEventListener('click', () => {
+    if (reduce.matches || !document.startViewTransition) return switchTheme()
+    const box = theme.getBoundingClientRect()
+    const x = box.left + box.width / 2
+    const y = box.top + box.height / 2
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    const transition = document.startViewTransition(switchTheme)
+    transition.ready.then(() => {
+      root.animate({
+        clipPath: [0, radius].map(r => `circle(${r}px at ${x}px ${y}px)`)
+      }, { duration: 390, easing: 'cubic-bezier(.22,.7,.3,1)', pseudoElement: '::view-transition-new(root)' })
+    }, () => {}) // The browser can skip a transition during rapid clicks.
   })
 
   function setMenu(open) {
@@ -41,6 +56,52 @@
       menu.focus()
     }
   })
+
+  // Reuse the authors' two adjacent results from the same published figure.
+  // Load it only on request, and leave the paper link available on failure.
+  const toggle = document.querySelector('.demo-toggle')
+  if (toggle) {
+    const figure = document.getElementById(toggle.getAttribute('aria-controls'))
+    const scene = figure.querySelector('.scene')
+    const slider = scene.querySelector('input')
+    const label = toggle.querySelector('span')
+    const image = new Image()
+    image.alt = ''
+    function updateLight() {
+      scene.style.setProperty('--amount', slider.value)
+      slider.setAttribute('aria-valuetext', slider.value + '% original lighting')
+    }
+    slider.addEventListener('input', updateLight)
+    toggle.hidden = false
+    toggle.addEventListener('click', async () => {
+      if (toggle.hasAttribute('aria-busy')) return
+      if (!image.isConnected) {
+        toggle.setAttribute('aria-busy', 'true')
+        label.textContent = 'Loading comparison…'
+        image.src = 'mpi/projects/2025-IntrinsicEdit/static/images/relighting.png'
+        try {
+          await image.decode()
+        } catch {
+          label.textContent = 'Couldn’t load image. Retry'
+          return
+        } finally {
+          toggle.removeAttribute('aria-busy')
+        }
+        const original = document.createElement('div')
+        original.className = 'original'
+        original.append(image.cloneNode())
+        scene.prepend(image, original)
+        updateLight()
+      }
+      figure.hidden = !figure.hidden
+      label.textContent = figure.hidden ? 'Compare lighting' : 'Hide comparison'
+      toggle.setAttribute('aria-expanded', String(!figure.hidden))
+      if (!figure.hidden) {
+        if (!reduce.matches) figure.animate({ opacity: [0, 1] }, { duration: 180 })
+        figure.scrollIntoView({ block: 'nearest' })
+      }
+    })
+  }
 
   const copy = document.querySelector('.copy')
   if (navigator.clipboard?.writeText) {
